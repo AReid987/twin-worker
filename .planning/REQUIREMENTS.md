@@ -57,4 +57,19 @@ These items are explicitly excluded from the project scope for now, with reasoni
 
 ## Traceability
 
-*(This section will be populated by the roadmap during Phase 8)*
+| Requirement ID | Phase | Status  |
+|----------------|-------|---------|
+| CORE-01        | 1     | Pending |
+| CORE-02        | 1     | Pending |
+| CORE-03        | 1     | Pending |
+| CORE-04        | 1     | Pending |
+| CORE-05        | 1     | Pending |
+| BEHAV-01       | 2     | Pending |
+| BEHAV-02       | 2     | Pending |
+| BEHAV-03       | 2     | Pending |
+| INTEL-01       | 3     | Pending |
+| INTEL-02       | 3     | Pending |
+| BEHAV-05       | 3     | Pending |
+| BEHAV-04       | 3     | Pending |
+| INTEL-03       | 4     | Pending |
+| INTEL-04       | 4     | Pending |
