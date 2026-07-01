@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lean Canvas | AI Survey Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        neutral: {
+                            850: '#1f2937',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            border-color: #0284c7;
+        }
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(3, auto);
+            gap: 1.25rem;
+        }
+        /* Mobile-first: stack everything */
+        @media (max-width: 1024px) {
+            .canvas-grid {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+        /* Grid Layout mapping */
+        @media (min-width: 1025px) {
+            .problem { grid-column: 1 / 2; grid-row: 1 / 3; }
+            .solution { grid-column: 2 / 3; grid-row: 1 / 2; }
+            .key-metrics { grid-column: 2 / 3; grid-row: 2 / 3; }
+            .uvp { grid-column: 3 / 4; grid-row: 1 / 3; }
+            .unfair-advantage { grid-column: 4 / 5; grid-row: 1 / 2; }
+            .channels { grid-column: 4 / 5; grid-row: 2 / 3; }
+            .customer-segments { grid-column: 5 / 6; grid-row: 1 / 3; }
+            .cost-structure { grid-column: 1 / 3; grid-row: 3 / 4; }
+            .revenue-streams { grid-column: 3 / 6; grid-row: 3 / 4; }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .scroll-reveal {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- Navigation / Header -->
+    <header class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-6 gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-600/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-display font-bold text-slate-900 tracking-tight">Lean Canvas</h1>
+                        <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest">AI Survey Automation Project</p>
+                    </div>
+                </div>
+                
+                <button onclick="window.print()" class="group relative inline-flex items-center justify-center px-6 py-3 font-bold text-white transition-all duration-200 bg-brand-600 font-display rounded-xl hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-600 shadow-lg shadow-brand-600/30">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download Canvas
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        
+        <div class="canvas-grid">
+            
+            <!-- Problem -->
+            <section class="problem glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.1s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Problem
+                </h2>
+                <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                    <div class="p-3 bg-red-50/50 rounded-lg border border-red-100">
+                        <p class="font-semibold text-slate-800 mb-1">Inefficient Earning</p>
+                        High time investment (1-3 hrs daily) for low effective hourly wages.
+                    </div>
+                    <div class="p-3 bg-red-50/50 rounded-lg border border-red-100">
+                        <p class="font-semibold text-slate-800 mb-1">Frequent Disqualifications</p>
+                        Wasted effort on screening questions with zero compensation.
+                    </div>
+                    <div class="p-3 bg-red-50/50 rounded-lg border border-red-100">
+                        <p class="font-semibold text-slate-800 mb-1">Tedious Management</p>
+                        Manual navigation and repetitive processes across multiple platforms.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solution -->
+            <section class="solution glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.2s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Solution
+                </h2>
+                <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                    <li class="flex gap-2">
+                        <span class="text-brand-600 font-bold">•</span>
+                        <span><strong>Auto-Discovery:</strong> Autonomous scanning and aggregation across platforms.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="text-brand-600 font-bold">•</span>
+                        <span><strong>Intelligent Matching:</strong> Predictive analytics to pre-screen high-probability surveys.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="text-brand-600 font-bold">•</span>
+                        <span><strong>Passive Automation:</strong> Hands-off survey completion via AI agents.</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Key Metrics -->
+            <section class="key-metrics glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.3s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Key Metrics
+                </h2>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-slate-50 p-2 rounded-lg text-xs font-medium border border-slate-100">
+                        Avg. Monthly Passive Earnings
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-lg text-xs font-medium border border-slate-100">
+                        Qualification Success Rate
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-lg text-xs font-medium border border-slate-100">
+                        Active User Retention Rate
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-lg text-xs font-medium border border-slate-100">
+                        Estimated Time Saved (Monthly)
+                    </div>
+                </div>
+            </section>
+
+            <!-- Unique Value Proposition -->
+            <section class="uvp glass-card p-8 rounded-2xl flex flex-col justify-center bg-brand-900 scroll-reveal" style="animation-delay: 0.4s;">
+                <h2 class="text-sm font-bold text-brand-100 uppercase tracking-wider mb-6 flex items-center">
+                    <span class="w-2 h-2 bg-brand-400 rounded-full mr-2"></span>
+                    Unique Value Proposition
+                </h2>
+                <p class="text-xl md:text-2xl font-display font-semibold text-white leading-tight mb-6">
+                    Transform survey participation into <span class="text-brand-400">truly passive</span> supplemental income.
+                </p>
+                <p class="text-brand-100/80 text-sm leading-relaxed border-t border-brand-800 pt-6">
+                    Eliminate wasted time from disqualifications and tedious manual management. Earn reliably and efficiently without the grind.
+                </p>
+            </section>
+
+            <!-- Unfair Advantage -->
+            <section class="unfair-advantage glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.5s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Unfair Advantage
+                </h2>
+                <div class="bg-brand-50 p-4 rounded-xl border border-brand-100 mb-3">
+                    <p class="text-brand-900 font-bold text-sm mb-1">Proprietary AI Engine</p>
+                    <p class="text-xs text-brand-800">Undetectable Human-Mimicking AI specifically engineered for survey logic and anti-bot evasion.</p>
+                </div>
+                <ul class="text-[11px] text-slate-500 space-y-1 list-disc pl-4">
+                    <li>Extreme Technical Barrier to Entry</li>
+                    <li>Systematic Evasion of Safeguards</li>
+                    <li>Sustainable Earning Viability</li>
+                </ul>
+            </section>
+
+            <!-- Channels -->
+            <section class="channels glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.6s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Channels
+                </h2>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                    <span class="px-2 py-1 bg-slate-100 rounded-full text-slate-700">Reddit & TikTok Ads</span>
+                    <span class="px-2 py-1 bg-slate-100 rounded-full text-slate-700">SEO Content Marketing</span>
+                    <span class="px-2 py-1 bg-slate-100 rounded-full text-slate-700">Influencer Partners</span>
+                    <span class="px-2 py-1 bg-slate-100 rounded-full text-slate-700">Referral Programs</span>
+                    <span class="px-2 py-1 bg-slate-100 rounded-full text-slate-700">Direct Web/App</span>
+                </div>
+            </section>
+
+            <!-- Customer Segments -->
+            <section class="customer-segments glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.7s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Customer Segments
+                </h2>
+                <div class="space-y-3">
+                    <div class="group">
+                        <p class="text-sm font-semibold text-slate-800">Side Hustle Seekers</p>
+                        <p class="text-xs text-slate-500">Frustrated by low effective wages and manual effort.</p>
+                    </div>
+                    <div class="group">
+                        <p class="text-sm font-semibold text-slate-800">Students & Young Adults</p>
+                        <p class="text-xs text-slate-500">Seeking easy cash with limited disposable time.</p>
+                    </div>
+                    <div class="group">
+                        <p class="text-sm font-semibold text-slate-800">Stay-at-Home Parents</p>
+                        <p class="text-xs text-slate-500">Valuing reliable and effortless income streams.</p>
+                    </div>
+                    <div class="group">
+                        <p class="text-sm font-semibold text-slate-800">Accessibility Seekers</p>
+                        <p class="text-xs text-slate-500">Individuals with limited mobility seeking home income.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cost Structure -->
+            <section class="cost-structure glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.8s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Cost Structure
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Development & Ops</h4>
+                        <ul class="text-xs text-slate-600 space-y-1">
+                            <li>• Cloud Computing (AWS/GCP)</li>
+                            <li>• Technical Engineering Salaries</li>
+                            <li>• Cybersecurity & Data Privacy</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Growth & Sales</h4>
+                        <ul class="text-xs text-slate-600 space-y-1">
+                            <li>• Digital Ad Spend (CAC)</li>
+                            <li>• Influencer & Affiliate Fees</li>
+                            <li>• Payment Gateway (2-3%)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Streams -->
+            <section class="revenue-streams glass-card p-6 rounded-2xl flex flex-col scroll-reveal" style="animation-delay: 0.9s;">
+                <h2 class="text-sm font-bold text-brand-700 uppercase tracking-wider mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-brand-600 rounded-full mr-2"></span>
+                    Revenue Streams
+                </h2>
+                <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-display font-bold text-slate-800 mb-2">Tiered Subscription Model</h3>
+                        <p class="text-sm text-slate-600 mb-4">Monetizing the transformation of tedious tasks into passive income.</p>
+                        <div class="flex gap-4">
+                            <div class="bg-brand-50 border border-brand-100 rounded-lg p-3 text-center">
+                                <span class="block text-[10px] text-brand-600 font-bold uppercase">Avg. Monthly Fee</span>
+                                <span class="text-xl font-bold text-brand-900">$20</span>
+                            </div>
+                            <div class="bg-brand-50 border border-brand-100 rounded-lg p-3 text-center">
+                                <span class="block text-[10px] text-brand-600 font-bold uppercase">Est. Year 1 Rev</span>
+                                <span class="text-xl font-bold text-brand-900">$240k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 bg-slate-900 text-white p-4 rounded-xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] font-bold uppercase text-slate-400 tracking-tighter">Gross Margin</span>
+                            <span class="text-lg font-bold text-emerald-400">70-80%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-400 h-full w-[75%]"></div>
+                        </div>
+                        <p class="text-[10px] mt-3 text-slate-400 leading-tight">Projected LTV: ~$400 per customer based on 20-month retention.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Simulation (Internal Layout Marker) -->
+    <div class="max-w-7xl mx-auto px-4 pb-12">
+        <div class="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs font-medium">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                Canvas Status: Published / Verified
+            </div>
+            <div class="flex gap-6">
+                <span>V1.0 Strategy Document</span>
+                <span>Internal Use Only</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for adding JS-driven animations
+            });
+        });
+
+        // Handle print as download simulation
+        function downloadCanvas() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
